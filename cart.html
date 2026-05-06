@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My-Ecommerce</title>
+
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 🔥 HEADER (Desktop + Mobile + Badge) -->
+    <section id="header">
+        <a href="#"><img src="img/logo.png" alt=""></a>
+
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+
+                <!-- Desktop Cart -->
+                <li id="lg-bag">
+                    <a href="cart.html" class="cart-icon active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                    </a>
+                </li>
+
+                <a href="#" id="close"><i class="fas fa-times"></i></a>
+            </ul>
+        </div>
+
+        <!-- Mobile -->
+        <div id="mobile">
+            <i id="bar" class="fas fa-outdent"></i>
+
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </a>
+        </div>
+    </section>
+
+
+    <!-- 🔥 PAGE HEADER -->
+    <section id="page-header" class="about-header">
+        <h2>#cart</h2>
+        <p>Add your coupon code & SAVE upto 70%!</p>
+    </section>
+
+
+    <!-- 🛒 CART TABLE -->
+    <section id="cart" class="section-p1">
+        <table width="100%">
+            <thead>
+                <tr>
+                    <td>Remove</td>
+                    <td>Image</td>
+                    <td>Product</td>
+                    <td>Price</td>
+                    <td>Quantity</td>
+                    <td>Subtotal</td>
+                </tr>
+            </thead>
+
+            <tbody id="cart-items"></tbody>
+        </table>
+    </section>
+
+
+    <!-- 💰 TOTAL -->
+    <section id="cart-add" class="section-p1">
+        <div id="subtotal">
+            <h3>Cart Totals</h3>
+            <table>
+                <tr>
+                    <td>Total</td>
+                    <td id="total-price">₹0</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+
+    <!-- 🔥 CART SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const cartTable = document.getElementById("cart-items");
+            const totalPriceEl = document.getElementById("total-price");
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let total = 0;
+
+            cartTable.innerHTML = "";
+
+            cart.forEach((item, index) => {
+
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+
+                const row = `
+                    <tr>
+                        <td>
+                            <a href="#" onclick="removeItem(${index})">
+                                <i class="far fa-times-circle"></i>
+                            </a>
+                        </td>
+
+                        <td><img src="${item.image}" width="50"></td>
+
+                        <td>${item.name}</td>
+
+                        <td>₹${item.price}</td>
+
+                        <td>
+                            <input type="number" value="${item.quantity}" min="1"
+                            onchange="updateQuantity(${index}, this.value)">
+                        </td>
+
+                        <td>₹${subtotal}</td>
+                    </tr>
+                `;
+
+                cartTable.innerHTML += row;
+            });
+
+            totalPriceEl.innerText = "₹" + total;
+        });
+
+
+        // ❌ REMOVE ITEM
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            location.reload();
+        }
+
+        // 🔄 UPDATE QUANTITY
+        function updateQuantity(index, value) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart[index].quantity = parseInt(value);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            location.reload();
+        }
+    </script>
+
+
+    <!-- 🔥 MAIN JS (navbar + cart count + add to cart) -->
+    <script src="script.js"></script>
+
+    <!-- 🔥 TOAST -->
+    <div id="cart-toast">Item added to cart 🛒</div>
+
+</body>
+</html>
